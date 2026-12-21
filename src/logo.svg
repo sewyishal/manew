@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 162" fill="none" aria-hidden="true">
+  <defs>
+    <g id="letters" fill-rule="evenodd">
+      <path d="M31 40Q58 39 78 30C96 23 112 23 143 23H182C222 22 226 43 209 77L187 123Q182 134 194 136L157 144Q151 138 158 124L176 87Q137 90 143 54L146 35H131L130 88Q110 106 82 103C43 99 51 52 84 40Q60 53 31 40ZM101 40C82 46 75 96 100 91ZM174 35C171 58 164 80 181 76C195 48 199 33 174 35Z"/>
+      <path d="M229 23L262 20Q267 23 266 33L265 52H277Q303 51 298 78L289 120Q287 130 300 132L263 139Q256 135 259 119L268 77Q271 64 257 65L236 66L237 40Q238 29 229 30Z"/>
+      <path d="M364 22C401 20 421 27 421 61L432 60Q438 48 456 51Q446 68 454 80Q437 82 432 71H420Q415 107 377 109L366 109Q355 122 333 119C293 116 296 36 338 25Q347 22 364 22ZM350 34C329 36 325 118 349 106ZM377 33L376 98C396 98 401 30 377 33Z"/>
+    </g>
+    <path id="query" d="M455 38C457 7 509 -1 523 24C541 59 486 70 480 101L469 103C463 70 502 55 495 29C492 18 479 17 474 27Q490 44 473 51Q458 55 455 38ZM475 112L492 126L476 144L458 129Z"/>
+  </defs>
+  <g transform="translate(-15 2) rotate(-2 270 80)">
+    <g fill="#07261f" stroke="#07261f" stroke-width="8" stroke-linejoin="round" transform="translate(0 6)"><use href="#letters"/><use href="#query"/></g>
+    <g fill="#963d26" transform="translate(0 5)"><use href="#letters"/><use href="#query"/></g>
+    <use href="#letters" fill="#f9f1db"/><use href="#query" fill="#edb451"/>
+    <path fill="#fff4d9" d="M477 16Q492 9 506 18Q495 6 477 16Z"/>
+    <path fill="#aa452b" d="M475 121L482 127L476 135L468 128Z"/>
+  </g>
+</svg>

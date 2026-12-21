@@ -1,0 +1,44 @@
+# Standalone game built by node build.js
+/index.html
+
+# Local test captures and review exports. Review/index.html is the viewer source.
+/tests/*.png
+/tests/screenshots/
+/Review/screens/
+/Review/sheets/
+/Manew-Mobile-Review*.zip
+
+# Temporary browser profiles and local diagnostics
+manew-check-*/
+manew-render*/
+.chrome-profile*/
+chrome-profile*/
+chrome-user-data*/
+*.log
+*.tmp
+
+# Local settings, credentials and private files
+.vercel/
+.env
+.env.*
+!.env.example
+.npmrc
+.netrc
+.git-credentials
+.aws/
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.local
+/private/
+
+# Editor, system and dependency folders
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/

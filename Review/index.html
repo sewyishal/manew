@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>ማነው? · Mobile screen review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123b32;--paper:#f7f3e8;--gold:#e7b356;--muted:#64746b;--red:#98382b}
+body{background:var(--paper);margin:0;color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+a,button,select{color:inherit;font:inherit;cursor:pointer}
+button,select{border:0;background:none;font-weight:600;min-height:44px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c56b28;outline-offset:3px}
+header{background:var(--ink);color:var(--paper);padding:34px 0 31px}
+.wrap{margin:0 auto;width:min(92%,1120px)}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:700;color:var(--gold)}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:Georgia,serif;line-height:1.13}
+h1{font-size:clamp(30px,4vw,50px);margin:10px 0 12px}
+header p{color:#dae2d7;max-width:72ch}
+.brand{display:flex;align-items:center;gap:22px}
+.brand img{width:clamp(108px,17vw,156px);height:auto}
+nav{position:sticky;top:0;background:var(--paper);z-index:1;border-bottom:1px solid #123b3233}
+nav>div, .controls,.switch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+nav>div{min-height:68px}
+select{max-width:52%;padding-right:12px;overflow:hidden;text-overflow:ellipsis}
+.switch{gap:2px}
+.switch button{border:1px solid #123b322e;font-size:14px;padding:0 15px;border-radius:6px}
+.switch [aria-pressed=true]{color:var(--paper);background:var(--ink)}
+section{padding:38px 0 42px;scroll-margin-top:65px;border-bottom:1px solid #123b3233}
+section:last-child{border:none}
+h2{font-size:clamp(25px,3vw,34px)}
+h2 span{color:var(--red);font-size:20px;vertical-align:middle;margin-right:15px}
+section>p{color:#526459;margin:8px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(12px,3vw,38px)}
+figure button{display:block;width:100%;padding:0;text-align:left}
+figure img{display:block;width:100%;height:auto;aspect-ratio:390/844;border-radius:10px;background:#123b32}
+figure button:hover img{outline:2px solid #c69a46;outline-offset:3px}
+figcaption{display:flex;align-items:baseline;gap:10px;margin-top:10px;font-size:16px;font-weight:650}
+figcaption b{font:700 14px/1.5 "Segoe UI",sans-serif;color:var(--red);letter-spacing:1px}
+dialog{background:#0c2a23;color:var(--paper);border:none;width:100vw;height:100dvh;max-height:none;max-width:none;padding:10px;margin:0}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto;gap:8px}
+dialog::backdrop{background:#0c2a23}
+body:has(dialog[open]){overflow:hidden}
+.controls{width:min(100%,780px);margin:auto}
+.controls a,.controls button{padding:8px 12px;min-width:42px;color:var(--gold);font-size:15px}
+.controls strong{font-size:16px;text-align:center}
+.controls button:disabled{opacity:.35}
+#large{display:block;min-height:0;width:100%;height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+@media(max-width:760px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 13px}
+ .brand{display:block}.brand img{margin-bottom:8px}
+ .switch button{padding:0 10px;font-size:13px}
+ figcaption{font-size:13px;gap:5px}
+ figcaption b{font-size:12px}
+ .controls strong{font-size:14px}
+ .controls a,.controls button{font-size:14px;padding:6px}
+ nav select{max-width:49%;font-size:14px}
+}
+@media(max-width:355px){.grid{grid-template-columns:1fr}}
+/* A six-frame review sheet uses the original unmodified PNGs. */
+.sheet header,.sheet nav,.sheet h2,.sheet section>p{display:none}
+.sheet .wrap{width:100%;max-width:none;margin:0}
+.sheet section{padding:24px;border:none}
+.sheet .grid{grid-template-columns:repeat(3,390px);gap:26px 24px}
+.sheet figure img{width:390px;height:844px;border-radius:0}
+.sheet figcaption{font-size:21px;line-height:28px;margin-top:10px}
+.sheet figcaption b{font-size:17px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">390 × 844 &nbsp; / &nbsp; Mobile review</div>
+<div class="brand"><img alt="ማነው?" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MzIgMTYyIiBmaWxsPSJub25lIiBhcmlhLWhpZGRlbj0idHJ1ZSI+CiAgPGRlZnM+CiAgICA8ZyBpZD0ibGV0dGVycyIgZmlsbC1ydWxlPSJldmVub2RkIj4KICAgICAgPHBhdGggZD0iTTMxIDQwUTU4IDM5IDc4IDMwQzk2IDIzIDExMiAyMyAxNDMgMjNIMTgyQzIyMiAyMiAyMjYgNDMgMjA5IDc3TDE4NyAxMjNRMTgyIDEzNCAxOTQgMTM2TDE1NyAxNDRRMTUxIDEzOCAxNTggMTI0TDE3NiA4N1ExMzcgOTAgMTQzIDU0TDE0NiAzNUgxMzFMMTMwIDg4UTExMCAxMDYgODIgMTAzQzQzIDk5IDUxIDUyIDg0IDQwUTYwIDUzIDMxIDQwWk0xMDEgNDBDODIgNDYgNzUgOTYgMTAwIDkxWk0xNzQgMzVDMTcxIDU4IDE2NCA4MCAxODEgNzZDMTk1IDQ4IDE5OSAzMyAxNzQgMzVaIi8+CiAgICAgIDxwYXRoIGQ9Ik0yMjkgMjNMMjYyIDIwUTI2NyAyMyAyNjYgMzNMMjY1IDUySDI3N1EzMDMgNTEgMjk4IDc4TDI4OSAxMjBRMjg3IDEzMCAzMDAgMTMyTDI2MyAxMzlRMjU2IDEzNSAyNTkgMTE5TDI2OCA3N1EyNzEgNjQgMjU3IDY1TDIzNiA2NkwyMzcgNDBRMjM4IDI5IDIyOSAzMFoiLz4KICAgICAgPHBhdGggZD0iTTM2NCAyMkM0MDEgMjAgNDIxIDI3IDQyMSA2MUw0MzIgNjBRNDM4IDQ4IDQ1NiA1MVE0NDYgNjggNDU0IDgwUTQzNyA4MiA0MzIgNzFINDIwUTQxNSAxMDcgMzc3IDEwOUwzNjYgMTA5UTM1NSAxMjIgMzMzIDExOUMyOTMgMTE2IDI5NiAzNiAzMzggMjVRMzQ3IDIyIDM2NCAyMlpNMzUwIDM0QzMyOSAzNiAzMjUgMTE4IDM0OSAxMDZaTTM3NyAzM0wzNzYgOThDMzk2IDk4IDQwMSAzMCAzNzcgMzNaIi8+CiAgICA8L2c+CiAgICA8cGF0aCBpZD0icXVlcnkiIGQ9Ik00NTUgMzhDNDU3IDcgNTA5IC0xIDUyMyAyNEM1NDEgNTkgNDg2IDcwIDQ4MCAxMDFMNDY5IDEwM0M0NjMgNzAgNTAyIDU1IDQ5NSAyOUM0OTIgMTggNDc5IDE3IDQ3NCAyN1E0OTAgNDQgNDczIDUxUTQ1OCA1NSA0NTUgMzhaTTQ3NSAxMTJMNDkyIDEyNkw0NzYgMTQ0TDQ1OCAxMjlaIi8+CiAgPC9kZWZzPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xNSAyKSByb3RhdGUoLTIgMjcwIDgwKSI+CiAgICA8ZyBmaWxsPSIjMDcyNjFmIiBzdHJva2U9IiMwNzI2MWYiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA2KSI+PHVzZSBocmVmPSIjbGV0dGVycyIvPjx1c2UgaHJlZj0iI3F1ZXJ5Ii8+PC9nPgogICAgPGcgZmlsbD0iIzk2M2QyNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCA1KSI+PHVzZSBocmVmPSIjbGV0dGVycyIvPjx1c2UgaHJlZj0iI3F1ZXJ5Ii8+PC9nPgogICAgPHVzZSBocmVmPSIjbGV0dGVycyIgZmlsbD0iI2Y5ZjFkYiIvPjx1c2UgaHJlZj0iI3F1ZXJ5IiBmaWxsPSIjZWRiNDUxIi8+CiAgICA8cGF0aCBmaWxsPSIjZmZmNGQ5IiBkPSJNNDc3IDE2UTQ5MiA5IDUwNiAxOFE0OTUgNiA0NzcgMTZaIi8+CiAgICA8cGF0aCBmaWxsPSIjYWE0NTJiIiBkPSJNNDc1IDEyMUw0ODIgMTI3TDQ3NiAxMzVMNDY4IDEyOFoiLz4KICA8L2c+Cjwvc3ZnPgo="><h1>From first clue to final vote</h1></div>
+<p>42 screenshots in each language. Open a screen to see it full size, then swipe or use the arrow keys. Switch languages to compare the same step in two sample games.</p>
+</div></header>
+<nav><div class="wrap">
+<select id="chapters" aria-label="Jump to a chapter"></select>
+<div class="switch"><button data-locale="am" aria-pressed="true">Amharic</button><button data-locale="en" aria-pressed="false">English</button></div>
+</div></nav>
+<main class="wrap"></main>
+<dialog aria-labelledby="label">
+ <div class="controls"><button id="other"></button><a href="#" id="full" target="_blank" rel="noopener">Open PNG</a><button id="dismiss">Close</button></div>
+ <img id="large" alt="">
+ <div class="controls"><button id="prev" aria-label="Previous screen">←</button><strong id="label" aria-live="polite"></strong><button id="next" aria-label="Next screen">→</button></div>
+</dialog>
+<script>
+const recordings={"am":[{"number":1,"title":"Home","filename":"01-home.png","state":"home"},{"number":2,"title":"How to play","filename":"02-rules.png","state":"home"},{"number":3,"title":"Winning rules","filename":"03-rules-end.png","state":"home"},{"number":4,"title":"Settings","filename":"04-settings.png","state":"home"},{"number":5,"title":"Player setup","filename":"05-players.png","state":"players"},{"number":6,"title":"Edit a name","filename":"06-edit.png","state":"players"},{"number":7,"title":"Add a player","filename":"07-add.png","state":"players"},{"number":8,"title":"Duplicate name warning","filename":"08-duplicate.png","state":"players"},{"number":9,"title":"Six players, two imposters","filename":"09-roster.png","state":"players"},{"number":10,"title":"Word decks","filename":"10-categories.png","state":"categories"},{"number":11,"title":"Custom word warning","filename":"11-validation.png","state":"categories"},{"number":12,"title":"Custom word list","filename":"12-custom.png","state":"categories"},{"number":13,"title":"Private card handoff","filename":"13-face-down.png","state":"card"},{"number":14,"title":"Secret word reveal","filename":"14-secret-word.png","state":"card"},{"number":15,"title":"Release to hide","filename":"15-release.png","state":"card"},{"number":16,"title":"Next player","filename":"16-next-card.png","state":"card"},{"number":17,"title":"Imposter reveal","filename":"17-imposter.png","state":"card"},{"number":18,"title":"Last card covered","filename":"18-last-card.png","state":"card"},{"number":19,"title":"Random starting player","filename":"19-starter.png","state":"ready"},{"number":20,"title":"Discussion in progress","filename":"20-discussion.png","state":"discussion"},{"number":21,"title":"Paused","filename":"21-paused.png","state":"discussion"},{"number":22,"title":"Final seconds","filename":"22-urgent.png","state":"discussion"},{"number":23,"title":"Time is up","filename":"23-time-up.png","state":"discussion"},{"number":24,"title":"One extra minute","filename":"24-extended.png","state":"discussion"},{"number":25,"title":"Private voting handoff","filename":"25-voter.png","state":"handoff"},{"number":26,"title":"Choose a suspect","filename":"26-ballot.png","state":"ballot"},{"number":27,"title":"Selection before locking","filename":"27-selected.png","state":"ballot"},{"number":28,"title":"Phone passes on","filename":"28-next-voter.png","state":"handoff"},{"number":29,"title":"All votes are in","filename":"29-counted.png","state":"counted"},{"number":30,"title":"Tied vote","filename":"30-tie.png","state":"summary"},{"number":31,"title":"Runoff handoff","filename":"31-runoff-handoff.png","state":"handoff"},{"number":32,"title":"Tied candidates only","filename":"32-runoff-ballot.png","state":"ballot"},{"number":33,"title":"Second tie, no exit","filename":"33-deadlock.png","state":"summary"},{"number":34,"title":"Fresh clues, same word","filename":"34-next-round.png","state":"ready"},{"number":35,"title":"Innocent player out","filename":"35-innocent.png","state":"summary"},{"number":36,"title":"One imposter left","filename":"36-caught.png","state":"summary"},{"number":37,"title":"Group victory","filename":"37-group-wins.png","state":"results"},{"number":38,"title":"Replay with a new deal","filename":"38-replay.png","state":"card"},{"number":39,"title":"Imposters win","filename":"39-imposters-win.png","state":"results"},{"number":40,"title":"Back to three players","filename":"40-three.png","state":"players"},{"number":41,"title":"Solo imposter wins","filename":"41-solo.png","state":"results"},{"number":42,"title":"End game confirmation","filename":"42-end-game.png","state":"card"}],"en":[{"number":1,"title":"Home","filename":"01-home.png","state":"home"},{"number":2,"title":"How to play","filename":"02-rules.png","state":"home"},{"number":3,"title":"Winning rules","filename":"03-rules-end.png","state":"home"},{"number":4,"title":"Settings","filename":"04-settings.png","state":"home"},{"number":5,"title":"Player setup","filename":"05-players.png","state":"players"},{"number":6,"title":"Edit a name","filename":"06-edit.png","state":"players"},{"number":7,"title":"Add a player","filename":"07-add.png","state":"players"},{"number":8,"title":"Duplicate name warning","filename":"08-duplicate.png","state":"players"},{"number":9,"title":"Six players, two imposters","filename":"09-roster.png","state":"players"},{"number":10,"title":"Word decks","filename":"10-categories.png","state":"categories"},{"number":11,"title":"Custom word warning","filename":"11-validation.png","state":"categories"},{"number":12,"title":"Custom word list","filename":"12-custom.png","state":"categories"},{"number":13,"title":"Private card handoff","filename":"13-face-down.png","state":"card"},{"number":14,"title":"Secret word reveal","filename":"14-secret-word.png","state":"card"},{"number":15,"title":"Release to hide","filename":"15-release.png","state":"card"},{"number":16,"title":"Next player","filename":"16-next-card.png","state":"card"},{"number":17,"title":"Imposter reveal","filename":"17-imposter.png","state":"card"},{"number":18,"title":"Last card covered","filename":"18-last-card.png","state":"card"},{"number":19,"title":"Random starting player","filename":"19-starter.png","state":"ready"},{"number":20,"title":"Discussion in progress","filename":"20-discussion.png","state":"discussion"},{"number":21,"title":"Paused","filename":"21-paused.png","state":"discussion"},{"number":22,"title":"Final seconds","filename":"22-urgent.png","state":"discussion"},{"number":23,"title":"Time is up","filename":"23-time-up.png","state":"discussion"},{"number":24,"title":"One extra minute","filename":"24-extended.png","state":"discussion"},{"number":25,"title":"Private voting handoff","filename":"25-voter.png","state":"handoff"},{"number":26,"title":"Choose a suspect","filename":"26-ballot.png","state":"ballot"},{"number":27,"title":"Selection before locking","filename":"27-selected.png","state":"ballot"},{"number":28,"title":"Phone passes on","filename":"28-next-voter.png","state":"handoff"},{"number":29,"title":"All votes are in","filename":"29-counted.png","state":"counted"},{"number":30,"title":"Tied vote","filename":"30-tie.png","state":"summary"},{"number":31,"title":"Runoff handoff","filename":"31-runoff-handoff.png","state":"handoff"},{"number":32,"title":"Tied candidates only","filename":"32-runoff-ballot.png","state":"ballot"},{"number":33,"title":"Second tie, no exit","filename":"33-deadlock.png","state":"summary"},{"number":34,"title":"Fresh clues, same word","filename":"34-next-round.png","state":"ready"},{"number":35,"title":"Innocent player out","filename":"35-innocent.png","state":"summary"},{"number":36,"title":"One imposter left","filename":"36-caught.png","state":"summary"},{"number":37,"title":"Group victory","filename":"37-group-wins.png","state":"results"},{"number":38,"title":"Replay with a new deal","filename":"38-replay.png","state":"card"},{"number":39,"title":"Imposters win","filename":"39-imposters-win.png","state":"results"},{"number":40,"title":"Back to three players","filename":"40-three.png","state":"players"},{"number":41,"title":"Solo imposter wins","filename":"41-solo.png","state":"results"},{"number":42,"title":"End game confirmation","filename":"42-end-game.png","state":"card"}]};
+const chapters=[
+ ['Home and setup','Read the instructions, check the settings and edit the first player.'],
+ ['Players and word decks','Add two players, choose the imposter count and try a custom list. The sample game uses the food deck.'],
+ ['Secret cards','The first two players have different roles. The face disappears on release. The last player can start discussion.'],
+ ['Discussion','Follow the randomly chosen starter, countdown, pause and extra minute. The timer was advanced for these captures.'],
+ ['Private voting','A voter selects one suspect, locks in a vote and hands over the phone. Everyone looks up when all votes are in.'],
+ ['Runoff and eliminations','A second tie keeps everyone in. Later rounds remove an innocent player and then the first imposter.'],
+ ['Results and replay','The group finds both imposters. A replay and a smaller game show the other endings and the exit prompt.']
+];
+const $=s=>document.querySelector(s);
+const options=new URLSearchParams(location.search);
+const sheet=Number(options.get('sheet'));
+let lang=options.get('lang')==='en'?'en':'am',pos=0;
+const pad=n=>('0'+n).slice(-2);
+const source=i=>'screens/'+lang+'/'+recordings[lang][i].filename;
+const main=$('main'),select=$('#chapters'),dlg=$('dialog'),viewer=$('#large');
+chapters.forEach(([name,desc],c)=>{
+ select.add(new Option((c+1)+' · '+name,c));
+ if(sheet&&sheet!==c+1)return;
+ const section=document.createElement('section');
+ section.id='chapter-'+(c+1);
+ section.innerHTML='<h2><span>'+pad(c+1)+'</span>'+name+'</h2><p>'+desc+'</p><div class="grid"></div>';
+ for(let i=c*6;i<c*6+6;i++){
+  const item=document.createElement('figure');
+  item.innerHTML='<button data-idx="'+i+'"><img width="390" height="844" alt=""></button><figcaption><b>'+pad(i+1)+'</b><span></span></figcaption>';
+  item.querySelector('button').onclick=()=>openFrame(i);
+  section.querySelector('.grid').append(item);
+ }
+ main.append(section);
+});
+if(sheet)document.body.className='sheet';
+function changeLang(value){
+ lang=value;
+ document.querySelectorAll('[data-locale]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.locale===lang));
+ document.querySelectorAll('[data-idx]').forEach(b=>{
+   const i=Number(b.dataset.idx),title=recordings[lang][i].title;
+   b.querySelector('img').src=source(i);
+   b.querySelector('img').alt=title;
+   b.nextElementSibling.lastElementChild.textContent=title;
+ });
+ if(dlg.open)openFrame(pos);
+}
+function openFrame(i){
+ pos=Math.max(0,Math.min(41,i));
+ const item=recordings[lang][pos];
+ viewer.src=source(pos);viewer.alt=item.title;
+ $('#label').textContent=pad(pos+1)+' / 42 · '+item.title;
+ $('#full').href=viewer.src;
+ $('#other').textContent=lang==='am'?'View English':'View Amharic';
+ $('#prev').disabled=pos===0;$('#next').disabled=pos===41;
+ if(!dlg.open)dlg.showModal();
+}
+select.onchange=()=>$('#chapter-'+(Number(select.value)+1)).scrollIntoView();
+window.addEventListener('scroll',()=>{
+ const active=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<=110).pop();
+ select.value=active?Number(active.id.slice(8))-1:0;
+},{passive:true});
+document.querySelectorAll('[data-locale]').forEach(b=>b.onclick=()=>changeLang(b.dataset.locale));
+$('#next').onclick=()=>openFrame(pos+1);
+$('#prev').onclick=()=>openFrame(pos-1);
+$('#other').onclick=()=>changeLang(lang==='am'?'en':'am');
+$('#dismiss').onclick=()=>dlg.close();
+dlg.onkeydown=e=>{
+ if(e.key==='ArrowRight')openFrame(pos+1);
+ if(e.key==='ArrowLeft')openFrame(pos-1);
+};
+let finger;
+viewer.ontouchstart=e=>finger=e.touches.length===1?e.touches[0]:null;
+viewer.ontouchend=e=>{
+ if(!finger)return;
+ const delta=e.changedTouches[0].clientX-finger.clientX;
+ if(Math.abs(delta)>50&&Math.abs(delta)>Math.abs(e.changedTouches[0].clientY-finger.clientY))openFrame(pos+Math.sign(-delta));
+ finger=null;
+};
+changeLang(lang);
+</script>
+</body>
+</html>
