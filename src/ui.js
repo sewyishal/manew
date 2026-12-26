@@ -35,8 +35,9 @@ const secret=()=>t('ሚስጥራዊ ቃል','Secret word');
 const timeLabel=()=>t('የውይይት ጊዜ','Discussion time');
 const clockText=sec=>String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
 const limitName=20;
-let screen='home',names=['','','',''],spies=1,category=0,custom='',game=null,outcome=null;
-let selection=null,seen=false,editing=null,previous='',audioCtx;
+let screen='home',names=['','','',''],spies=1,category=allDeck,custom='',game=null,outcome=null;
+let selection=null,seen=false,editing=null,audioCtx;
+const usedWords=new Set();
 function feedback(type='tap'){
  if(haptics && navigator.vibrate)navigator.vibrate(type==='tap'?9:24);
  if(!sound)return;
@@ -98,25 +99,33 @@ function savePlayer(){
  dialog.close();render();
  document.querySelector('[data-act="edit"][data-id="'+editing+'"]').scrollIntoView({block:'nearest'});
 }
+function deckButton(deck,id){
+ const total=deck.words.length;
+ return `<button class="deck" data-act="deck" data-id="${id}" aria-pressed="${deck===category}">${print(deck===customCategory?'custom':id)}<span>${deck[lang]}${total?`<small>${total} ${t('ቃላት','words')}</small>`:''}</span>${icon('check')}</button>`;
+}
 function categories(){
  return `${title(t('የቃላት ምድብ','Word decks'),t('አንድ ምድብ ይምረጡ።','Choose one category.'))}
- <div class="decks">${decks.map((deck,id)=>`<button class="deck" data-act="deck" data-id="${id}" aria-pressed="${id===category}">${print(id)}<span>${deck[lang]}${deck.words.length?`<small>${deck.words.length} ${t('ቃላት','words')}</small>`:''}</span>${icon('check')}</button>`).join('')}</div>
- ${category===7?`<div class="custom"><label for="custom">${t('ቢያንስ 2 ቃላት በኮማ ወይም በአዲስ መስመር ይለዩ።','Enter at least 2 words, separated by commas or new lines.')}</label>
- <textarea id="custom" dir="auto" maxlength="4000" rows="3" spellcheck="false" autocomplete="off" placeholder="${t('ምሳሌ፦ ላሊበላ፣ አክሱም','For example, Lalibela, Aksum')}">${esc(custom)}</textarea><p role="alert" class="error"></p></div>`:''}
+ <div class="decks">${deckButton(allDeck,'all')}${decks.map(deckButton).join('')}</div>
+ ${category===customCategory?`<div class="custom"><label for="custom">${t('ቢያንስ 2 ቃላት በኮማ ወይም በአዲስ መስመር ይለዩ። ፍንጭ ለመጨመር «ቃል | ፍንጭ» ብለው ይጻፉ።','Enter at least 2 words, separated by commas or new lines. To add a hint, use word | hint.')}</label>
+ <textarea id="custom" dir="auto" maxlength="4000" rows="3" spellcheck="false" autocomplete="off" placeholder="${t('ጀበና | ከሙቀት ጋር ይያያዛል፣ አክሱም','Jebena | Think of warmth, Aksum')}">${esc(custom)}</textarea><p role="alert" class="error"></p></div>`:''}
  ${actions(primary('deal',t('ካርዶችን አከፋፍል','Deal cards'),'next'))}`;
 }
 function deal(){
- let words=decks[category].words.map(w=>w[lang==='am'?0:1]);
- if(category===7){
+ let words=category.words;
+ if(category===customCategory){
    const parsed=customDeck(custom);
    if(parsed.error){
-     app.querySelector('.error').textContent=parsed.error==='few'?t('ሁለት የተለያዩ ቃላት ያስገቡ።','Enter at least two different words.'):t('እያንዳንዱ ቃል ከ40 ፊደላት አይብለጥ።','Keep each entry to 40 characters or fewer.');
+     const messages={
+       few:t('ሁለት የተለያዩ ቃላት ያስገቡ።','Enter at least two different words.'),
+       long:t('እያንዳንዱ ቃል ከ40 ፊደላት አይብለጥ።','Keep each entry to 40 characters or fewer.'),
+       hint:t('ፍንጩ ከ48 ፊደላት አይብለጥ። ቃሉን በፍንጩ ውስጥ አይጻፉ።','Use up to 48 characters for a hint and leave out the answer.')
+     };
+     app.querySelector('.error').textContent=messages[parsed.error];
      app.querySelector('textarea').focus();return;
    }
    words=parsed.words;
  }
- game=new Game(names.map((_,i)=>nameAt(i)),spies,words,previous);
- previous=game.word;
+ game=new Game(names.map((_,i)=>nameAt(i)),spies,words,usedWords,lang);
  seen=false;outcome=null;
  go('card');
 }
@@ -139,6 +148,12 @@ function beginHold(btn,pointer){
    const front=document.createElement('span');
    front.className='front'+(spy?' spy':'');
    front.innerHTML=icon('eye')+`<span>${spy?t('የእርስዎ ሚና','Your role'):secret()}</span><strong>${spy?noWord():'<bdi>'+esc(game.word)+'</bdi>'}</strong><small>${spy?t('ቃሉን ይገምቱ። እንዳይጠረጠሩ ይጠንቀቁ!','Blend in and try to guess the word.'):t('ቃሉን ሳይናገሩ ፍንጭ ይስጡ።','Give a clue without saying the word.')}</small>`;
+   if(spy){
+     const hint=document.createElement('span');
+     hint.className='hint';
+     hint.innerHTML=`<b>${t('ፍንጭ','Hint')}</b><bdi>${esc(game.hint)}</bdi>`;
+     front.append(hint);
+   }
    btn.append(front);
    btn.classList.add('open');
    const word=front.querySelector('strong');
@@ -289,7 +304,7 @@ function settings(){
 function rules(){
  const steps=[
  [t('ስልኩን አቀባብሉ','Pass the phone'),t('ከ3 እስከ 20 ተጫዋቾች ተሰብሰቡ። የአስመሳዮችን ብዛትና የቃላት ምድብ ምረጡ። እያንዳንዳችሁ ካርዳችሁን ተጭናችሁ በመያዝ ብቻችሁን እዩ። ስትለቁት ይደበቃል።','Gather 3–20 players. Pick the number of imposters and a deck. Hold your card in private, then release it to hide your role.')],
- [t('ፍንጭ ስጡ','Give a clue'),t('ከአስመሳዮቹ በቀር ሁሉም አንድ ቃል ያያሉ። በዕጣ ከተመረጠው ተጫዋች ጀምራችሁ ቃሉን ሳትናገሩ በተራ ፍንጭ ስጡ። አስመሳዮቹ ቃሉን ለመገመትና ላለመጋለጥ ይሞክራሉ።','Everyone gets the same word except the randomly chosen imposters. Begin with the player shown. Take turns giving one clue without saying the word. Imposters, listen and bluff!')],
+ [t('ፍንጭ ስጡ','Give a clue'),t('ከአስመሳዮቹ በቀር ሁሉም አንድ ቃል ያያሉ። በዕጣ ከተመረጠው ተጫዋች ጀምራችሁ ቃሉን ሳትናገሩ በተራ ፍንጭ ስጡ። አስመሳዮቹ በካርዳቸው ላይ የሚታየውን ፍንጭ ተጠቅመው ቃሉን ይገምቱ።','Everyone gets the same word except the randomly chosen imposters. Begin with the player shown. Take turns giving one clue without saying the word. Imposters, use your private hint to bluff!')],
  [t('ተወያዩና ምረጡ','Discuss and vote'),t('ማንን እንደጠረጠራችሁ ተወያዩ። ስልኩን እያቀባበላችሁ በሚስጥር ድምፅ ስጡ። ለራስ መምረጥ አይቻልም። ብዙ ድምፅ ያገኘ ተጫዋች ይወጣል። እኩል ከሆነ ከተስተካከሉት መካከል እንደገና ምረጡ። አሁንም እኩል ከሆነ ማንም አይወጣም።','Discuss your suspicions. Vote privately, once each. No self-votes. The player with the most votes leaves the game and stays silent. If tied, everyone still playing votes again among the leaders. A second tie eliminates nobody.')],
  [t('ማን ያሸንፋል?','Who wins?'),t('ሁሉም አስመሳዮች ሲገኙ ቡድኑ ያሸንፋል። የቀሩት አስመሳዮች ቁጥር ከሌሎቹ ጋር እኩል ሲሆን ወይም ሲበልጥ አስመሳዮቹ ያሸንፋሉ። እስከዚያ ድረስ በዚያው ቃል ጨዋታውን ቀጥሉ።','The group wins by eliminating every imposter. Imposters win as soon as they equal or outnumber the other remaining players. Otherwise, play another round with the same word.')]
  ];
@@ -377,8 +392,8 @@ document.addEventListener('click',e=>{
    break;
  case 'categories':go('categories');break;
  case 'deck':
-   category=idx;render();
-   if(idx===7)app.querySelector('.custom').scrollIntoView({block:'center'});
+   category=id==='all'?allDeck:decks[idx];render();
+   if(category===customCategory)app.querySelector('.custom').scrollIntoView({block:'center'});
    else app.querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest'});
    break;
  case 'deal':case 'replay':deal();break;

@@ -25,13 +25,17 @@ The file contains the game, word lists, artwork, fonts and font license. Play ne
 ## Rules
 
 1. **Set up the group.** Keep the numbered players or tap a name to edit it. Names must be unique. Choose at least one imposter. Imposters must start in the minority, so two require at least five players.
-2. **Pick a deck.** The seven built-in decks contain 192 bilingual entries across Food, Culture, Cities, Animals, Celebrities, Objects and Professions. For a custom deck, enter at least two distinct words or phrases, up to 40 characters each, separated by commas or new lines.
-3. **Deal privately.** The game randomly picks the imposters and one word. Pass the phone to the named player. Hold the card to see the word or the imposter role. Release to hide it, then tap **Next player**. On a keyboard, focus the card and hold Space or Enter.
+2. **Pick a deck.** Choose **ሁሉም (All)** for a random draw from all 192 built-in words, or choose Food, Culture, Cities, Animals, Celebrities, Objects, Professions or your own list. Custom words stay separate from All.
+3. **Deal privately.** Pass the phone to the named player. Hold the card to see the secret word or the imposter role. Only imposters see **ፍንጭ (Hint)**. All imposters in the same game get the same hint. Release to hide the card, then tap **Next player**. On a keyboard, focus the card and hold Space or Enter.
 4. **Give clues.** A randomly chosen active player starts each round. Take turns giving one clue each without saying the word, then discuss. The timer defaults to three minutes and can be set from 30 seconds to 10 minutes. Pause it, add a minute at zero or start voting early.
 5. **Vote in private.** Each active player locks in one vote for someone else. After the last vote, everyone can look at the result. The player with the most votes leaves the game and stays silent.
 6. **Resolve ties.** Everyone still in the game votes again, choosing only among the tied leaders. If the runoff also ties, nobody leaves. Start a fresh discussion with the same word.
 
-**The group wins** when every imposter is out. **The imposters win** as soon as they equal or outnumber the other remaining players. Otherwise, continue with the same word and surviving players. **Play again** deals new roles and avoids repeating the last word when possible.
+**The group wins** when every imposter is out. **The imposters win** as soon as they equal or outnumber the other remaining players. Otherwise, continue with the same word and surviving players. **Play again** deals new roles and draws from the unused words in the selected deck. When the pool runs out, it refills and avoids the previous word. Reloading clears this history.
+
+### Custom words and hints
+
+Enter at least two different words or phrases, up to 40 characters each, separated by commas or new lines. Optionally add a hint of up to 48 characters after a vertical bar, as in `ጀበና | ከሙቀት ጋር ይያያዛል`. Your own hint appears as written. For plain entries the game reuses the built-in bilingual hint when it recognizes a word. Otherwise it gives a clue about the word’s length or spelling.
 
 ### Privacy on a shared phone
 
@@ -83,7 +87,7 @@ The first script captures 42 game states per language under `Review/screens/`. O
 | [src/template.html](src/template.html) and [src/style.css](src/style.css) | Page structure, responsive layout and motion |
 | [src/game.js](src/game.js) | Random deals, rounds, vote counting, runoffs and win conditions |
 | [src/ui.js](src/ui.js) | Bilingual screens, private handoffs, timer, sound and vibration |
-| [src/words.js](src/words.js) | Amharic and English word pairs grouped by deck |
+| [src/words.js](src/words.js) | Amharic and English words and hints grouped by deck |
 | [src/art.js](src/art.js) and `src/*.svg` | Icons, deck illustrations, card artwork, logo, friends and woven trim |
 | `src/*.ttf` and [src/OFL.txt](src/OFL.txt) | Bundled variable fonts and their license |
 | [tests/](tests/) | Rules tests, browser tests and screenshot tools |

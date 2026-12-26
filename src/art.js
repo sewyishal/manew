@@ -21,7 +21,7 @@ const icons = {
 function icon(name) {
   return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</svg>';
 }
-// Small prints for the eight decks
+// Small prints for the word decks
 const prints=[
 `<path fill="#bc662f" d="M18 50H78L66 78H30Z"/><path d="M26 68H70M23 62H73" stroke="#f5bf5a" stroke-width="4"/>
 <ellipse cx="48" cy="41" rx="42" ry="25" fill="#d58936"/>
@@ -60,13 +60,22 @@ const prints=[
 <path d="M38 39H41M54 39H57M45 46Q49 49 53 46"/>
 <path d="M15 33L24 29Q23 10 45 9L46 5H56L57 10Q72 12 75 29L83 33Z" fill="#f0ac36"/>
 <path d="M45 9V22M56 9V22M24 29H75M38 58L47 76 60 60" stroke="#784728"/>
-<path d="M14 78L28 64 15 51 30 36 35 41 29 48 37 56 25 70 31 76Z" fill="#4e775d"/>`,
+<path d="M14 78L28 64 15 51 30 36 35 41 29 48 37 56 25 70 31 76Z" fill="#4e775d"/>`
+];
+const allPrint=`<g transform="rotate(-23 45 70)"><rect x="26" y="15" width="40" height="60" rx="5" fill="#ac4329"/>
+<path d="M32 22H60V68H32Z" stroke="#f6cf87"/></g>
+<g transform="rotate(23 51 70)"><rect x="30" y="15" width="40" height="60" rx="5" fill="#e6a33e"/>
+<path d="M36 22H64V68H36Z" stroke="#fce3a4"/></g>
+<rect x="27" y="6" width="42" height="67" rx="5" fill="#164637"/>
+<path d="M33 13H63V66H33Z M48 18 61 39 48 60 35 39Z" stroke="#f5c364"/>
+<path d="M48 29 55 39 48 49 41 39Z" fill="#cc4528" stroke="#ffe8a5"/>`;
+const customPrint=
 `<path d="M15 19L71 11 79 68 23 78Z" fill="#a93d2b"/><path d="M23 11L77 17 71 78 17 71Z" fill="#fff0cc"/>
 <path d="M32 28L60 31M30 40L56 43M28 52L48 54" stroke="#b4833c"/><path d="M41 65L47 50 78 20 88 31 55 61Z" fill="#f0b142"/>
-<path d="M47 51L55 61M71 28L80 37M44 60L49 63"/>`
-];
+<path d="M47 51L55 61M71 28L80 37M44 60L49 63"/>`;
 function print(id){
- return `<svg aria-hidden="true" class="print" viewBox="0 0 96 86" fill="none" stroke="#30261b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">${prints[id]}</svg>`;
+ const art=id==='custom'?customPrint:prints[id]??allPrint;
+ return `<svg aria-hidden="true" class="print" viewBox="0 0 96 86" fill="none" stroke="#30261b" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">${art}</svg>`;
 }
 const seal=`<svg viewBox="0 0 200 210" fill="none" stroke="currentColor" aria-hidden="true">
 <path d="M100 2 197 105 100 208 3 105Z M100 11 188 105 100 199 12 105Z M100 20 181 105 100 190 19 105Z" stroke-width="2"/>
